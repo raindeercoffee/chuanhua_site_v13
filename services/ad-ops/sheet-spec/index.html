@@ -3962,9 +3962,9 @@ body p, body h1, body h2, body h3, body h4, body span, body li, body article { -
       <article class="course c-pink home-game-card" id="home-game-card" aria-labelledby="home-game-title" hidden>
         <div>
           <div class="cat">線上插花小遊戲</div>
-          <h3 id="home-game-title">插一束花送朋友</h3>
-          <p>自由插一束花，寫上祝福變成卡片，傳給想念的人。</p>
-          <button class="btn" id="home-game-button" type="button">來插一束</button>
+          <h3 id="home-game-title">聊贈一枝春</h3>
+          <p>挑幾枝花插進瓶裡，寫幾句話，做成一張卡片寄給遠方的人。</p>
+          <button class="btn" id="home-game-button" type="button">來插花</button>
           <div class="home-game-status" id="home-game-status" role="status"></div>
         </div>
         <img src="/assets/quiz-plants/rose.png" alt="" loading="lazy" width="52" height="62">
@@ -7024,7 +7024,7 @@ async function submit(){
   let timer;
   button.addEventListener('click', () => {
     clearTimeout(timer);
-    status.textContent = '插花小遊戲快開張了，敬請期待 🌷';
+    status.textContent = '花期快到了，再等等 🌷';
     status.classList.add('is-visible');
     timer = setTimeout(() => {
       status.classList.remove('is-visible');
