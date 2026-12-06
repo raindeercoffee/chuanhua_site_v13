@@ -3216,6 +3216,10 @@ nav.scrolled{box-shadow:0 4px 24px rgba(90,80,60,.08)}
 .home-game-card img{object-fit:contain}
 .home-game-card .btn{display:inline-flex;width:auto;min-height:44px;align-items:center;padding:8px 22px}
 .home-game-card .btn:focus-visible{outline:2px solid var(--pink-deep);outline-offset:4px}
+.home-game-status{color:var(--ink-soft);font-size:13px;line-height:1.5;opacity:0;transition:opacity .25s ease}
+.home-game-status:not(:empty){margin-top:8px}
+.home-game-status.is-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.home-game-status{transition:none}}
 
 /* flow 四步(保留)─ 從山頂往下退 */
 .flow{background:linear-gradient(180deg,var(--flow-t),var(--flow-b))}
@@ -3915,7 +3919,8 @@ body p, body h1, body h2, body h3, body h4, body span, body li, body article { -
           <div class="cat">線上插花小遊戲</div>
           <h3 id="home-game-title">插一束花送朋友</h3>
           <p>自由插一束花，寫上祝福變成卡片，傳給想念的人。</p>
-          <a class="btn" href="https://game.riverflower2025.com/" target="_blank" rel="noopener">來插一束</a>
+          <button class="btn" id="home-game-button" type="button">來插一束</button>
+          <div class="home-game-status" id="home-game-status" role="status"></div>
         </div>
         <img src="/assets/quiz-plants/rose.png" alt="" loading="lazy" width="52" height="62">
       </article>
@@ -6968,6 +6973,21 @@ async function submit(){
 })();
 </script>
 <script>
+(()=>{
+  const button = document.getElementById('home-game-button');
+  const status = document.getElementById('home-game-status');
+  let timer;
+  button.addEventListener('click', () => {
+    clearTimeout(timer);
+    status.textContent = '插花小遊戲快開張了，敬請期待 🌷';
+    status.classList.add('is-visible');
+    timer = setTimeout(() => {
+      status.classList.remove('is-visible');
+      timer = setTimeout(() => { status.textContent = ''; }, 250);
+    }, 3000);
+  });
+})();
+
 /* 觸碰時保留按下狀態，放開或捲動後立即還原。 */
 (()=>{let pressed=null;const clear=()=>{if(pressed){pressed.classList.remove('is-touch-pressed');pressed=null}};
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;clear();const card=e.target.closest('.srv,.svc-card');if(card){pressed=card;card.classList.add('is-touch-pressed')}},{passive:true});
